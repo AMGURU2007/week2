@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMG Next Skill Hub — AI-Assisted Engineering Bootcamp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0B0F19;
+      --bg-surface: rgba(17, 24, 39, 0.72);
+      --bg-surface-hover: rgba(23, 32, 52, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.45);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-indigo: #6366F1;
+      --accent-cyan: #06B6D4;
+      --accent-gradient: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --container-max: 1120px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(6, 182, 212, 0.10), transparent 55%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-inline: clamp(1rem, 4vw, 2.5rem);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+      min-height: 68px;
+    }
+
+    nav span {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 0.9rem;
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    nav a[href="#enroll"] {
+      color: var(--text-primary);
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.38);
+    }
+
+    nav a[href="#enroll"]:hover {
+      background: rgba(99, 102, 241, 0.28);
+      border-color: rgba(6, 182, 212, 0.55);
+    }
+
+    /* Hero Section */
+    main {
+      width: 100%;
+    }
+
+    #hero {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: clamp(3.5rem, 9vw, 7rem) clamp(1rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #hero > p:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      margin: 0 0 1.5rem;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.15rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+      margin: 0 0 1.25rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    #hero > p:nth-of-type(2) {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin: 0 0 2.25rem;
+    }
+
+    #hero a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      background: var(--accent-gradient);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    #hero a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px -8px rgba(6, 182, 212, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      filter: brightness(1.06);
+    }
+
+    /* Curriculum / Tracks Section */
+    #curriculum {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem);
+    }
+
+    #curriculum h2,
+    #projects h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.75rem;
+      text-align: center;
+    }
+
+    #curriculum > p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 54ch;
+      margin: 0 auto clamp(2rem, 4vw, 3rem);
+      text-align: center;
+    }
+
+    .tracks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      opacity: 0.45;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-surface-hover);
+      border-color: var(--border-accent);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin: 0 0 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.25rem;
+      line-height: 1.6;
+    }
+
+    .card ul {
+      list-style: none;
+      margin: auto 0 0;
+      padding: 1.1rem 0 0;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+    }
+
+    /* Outcomes / Stats Section */
+    #projects {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+    }
+
+    #projects h2 {
+      margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.8) 0%, rgba(11, 15, 25, 0.9) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: clamp(2.25rem, 4.5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 10, 18, 0.8);
+      padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+      text-align: center;
+    }
+
+    footer p {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    footer p + p {
+      margin-top: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Breakpoints (Mobile-First) */
+    @media (min-width: 768px) {
+      .tracks {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 0.75rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      nav a {
+        flex: 1 1 auto;
+        padding: 0 0.5rem;
+      }
+
+      #hero a {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <span>AMG Next Skill Hub</span>
+      <div class="nav-links">
+        <a href="#curriculum">Curriculum</a>
+        <a href="#projects">Projects</a>
+        <a href="#enroll">Enroll</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+      <p>AI-Assisted Engineering Bootcamp</p>
+      <h1>Ship Production AI Systems, Not Just Prompts</h1>
+      <p>Master agentic workflows, full-stack prototyping, and edge hardware integration in an intensive 8-week cohort built for builders.</p>
+      <a href="#enroll">Apply for Next Cohort</a>
+    </section>
+
+    <section id="curriculum">
+      <h2>Core Engineering Tracks</h2>
+      <p>Three hands-on tracks designed to take you from local prototypes to deployed systems.</p>
+
+      <div class="tracks">
+        <article class="card">
+          <span>Track 01</span>
+          <h3>Local-First AI Agents</h3>
+          <p>Design autonomous tool-using agents, local LLM pipelines, and deterministic verification loops that run reliably on your own hardware.</p>
+          <ul>
+            <li>Multi-step reasoning and tool orchestration</li>
+            <li>Local model quantization and vector memory</li>
+            <li>Automated eval harnesses and guardrails</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span>Track 02</span>
+          <h3>Full-Stack Vibe Coding</h3>
+          <p>Accelerate from architecture spec to deployed web applications using AI-native editors, typed APIs, and rapid UI iteration.</p>
+          <ul>
+            <li>End-to-end TypeScript and Python backends</li>
+            <li>Component systems and responsive interfaces</li>
+            <li>CI/CD pipelines and live production deploys</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span>Track 03</span>
+          <h3>Embedded &amp; Edge Prototypes</h3>
+          <p>Bridge software intelligence with physical hardware using microcontrollers, sensor telemetry, and low-latency edge inference.</p>
+          <ul>
+            <li>ESP32 and Raspberry Pi device integration</li>
+            <li>Real-time MQTT and WebSocket telemetry</li>
+            <li>On-device vision and voice command triggers</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Cohort Outcomes</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>94%</strong>
+          <p>Graduates shipping live AI projects within 30 days</p>
+        </div>
+        <div class="stat">
+          <strong>3.4x</strong>
+          <p>Faster prototype-to-production delivery speed</p>
+        </div>
+        <div class="stat">
+          <strong>12</strong>
+          <p>Real-world capstones built per cohort</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="enroll">
+    <p>&copy; 2026 AMG Next Skill Hub. All rights reserved.</p>
+    <p>Questions about admissions or curriculum? Reach us at admissions@amgnextskillhub.dev</p>
+  </footer>
+
+</body>
+</html>
